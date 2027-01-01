@@ -17,12 +17,18 @@ const privatePaths = new Set([
   "config/profile.yml", "config/cv-facts.json", "config/ui-appearance.json", "modes/_profile.md",
   "modes/_custom.md", "modes/_brief.md", "batch/tracker-additions",
 ]);
+// Git checkouts on Windows may represent these tracked links as text files.
+// Package their shared content as ordinary files on every platform.
+const skillLinks = new Set([
+  ".antigravitycli", ".claude", ".grok", ".kimi", ".opencode", ".qwen",
+].map(name => `${name}/skills/career-ops/SKILL.md`));
 const copyOptions = {
   recursive: true,
   verbatimSymlinks: true,
   filter(source) {
     const rel = path.relative(root, source).split(path.sep).join("/");
     if (!rel) return true;
+    if (skillLinks.has(rel)) return false;
     const parts = rel.split("/");
     if (parts.length === 1 && /\.(pdf|docx)$/i.test(rel)) return false;
     return !excluded.has(parts[0]) &&
@@ -34,6 +40,11 @@ for (const entry of fs.readdirSync(root)) {
   if (!excluded.has(entry) && !entry.startsWith(".next")) {
     fs.cpSync(path.join(root, entry), path.join(target, entry), copyOptions);
   }
+}
+for (const link of skillLinks) {
+  const destination = path.join(target, link);
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
+  fs.copyFileSync(path.join(root, ".agents", "skills", "career-ops", "SKILL.md"), destination);
 }
 // Copy the production dependency closure without the development toolchain.
 const npmArgs = ["ls", "--omit=dev", "--all", "--parseable"];
