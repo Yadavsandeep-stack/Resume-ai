@@ -19,7 +19,6 @@ if (!fs.existsSync(path.join(browserRoot, chromiumDir)) || !fs.existsSync(path.j
 module.exports = {
   appId: "org.careerops.desktop",
   npmRebuild: false,
-  electronDist: path.join(projectRoot, "node_modules", "electron", "dist"),
   productName: "Resume Ai",
   artifactName: "Resume-Ai-${version}-${os}-${arch}.${ext}",
   directories: {
