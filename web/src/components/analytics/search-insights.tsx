@@ -44,7 +44,7 @@ export function SearchInsights() {
     return (
       <Empty
         title={t("Pattern analysis isn't available")}
-        body={t("This needs analyze-patterns.mjs in the career-ops checkout. Everything else on this page still works.")}
+        body={t("This needs analyze-patterns.mjs in the Resume Ai checkout. Everything else on this page still works.")}
       />
     );
   }

@@ -1,6 +1,6 @@
-# career-ops web (alpha)
+# Resume Ai web
 
-An **experimental, opt-in web UI** for career-ops. It is a local-first *view* over
+The Resume Ai web interface. It is a local-first *view* over
 the exact same files the CLI reads and writes (`data/pipeline.md`,
 `data/applications.md`, `reports/`, `config/`): no parallel engine, no separate
 database, no server. If you never run it, nothing about your CLI workflow changes.

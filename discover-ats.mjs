@@ -940,7 +940,7 @@ export async function runDiscovery(companies, { vendors = VENDOR_ORDER, ctx, con
 
 function printSummary({ resolved, unresolved, duplicates, blacklisted = [] }) {
   console.log(`\n${'='.repeat(78)}`);
-  console.log('  ATS Discovery — career-ops');
+  console.log('  ATS Discovery — Resume Ai');
   console.log(`  resolved: ${resolved.length} | unresolved: ${unresolved.length} | duplicates skipped: ${duplicates.length} | blacklisted skipped: ${blacklisted.length}`);
   console.log(`${'='.repeat(78)}\n`);
 

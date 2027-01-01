@@ -13,11 +13,11 @@ import "./globals.css";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
   return {
-    title: t("career-ops — official web experience"),
-    description: t("The official, local-first web experience for career-ops."),
+    title: t("Resume Ai — official web experience"),
+    description: t("The local-first job search workspace for Resume Ai."),
     // Home-screen / standalone (iOS): let our theme-color flow up to the status bar
     // + Dynamic Island; safe-area insets handle the layout.
-    appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "career-ops" },
+    appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Resume Ai" },
   };
 }
 

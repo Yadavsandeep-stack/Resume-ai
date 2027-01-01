@@ -94,7 +94,7 @@ export function trackerApplications(): ReturnType<typeof readApplications> | nul
   } catch (err) {
     // Surface it: the pre-fold fallback is off for this lookup, and a silent
     // skip is how the cross-company reservation quietly stops working.
-    console.warn(`career-ops web: tracker could not be read (${err instanceof Error ? err.message : String(err)}); pre-fold CV names will not be matched`);
+    console.warn(`Resume Ai web: tracker could not be read (${err instanceof Error ? err.message : String(err)}); pre-fold CV names will not be matched`);
     return null;
   }
 }

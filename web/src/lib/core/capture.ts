@@ -30,7 +30,7 @@ export function capturePosting(input: CaptureInput): Promise<CaptureResult> {
   // A data-only or pre-#7272 checkout has no capture writer → say so instead of
   // failing on an import the user cannot read.
   if (!fs.existsSync(rootScript("capture-jd"))) {
-    return Promise.resolve({ ok: false, error: "This checkout has no capture writer (capture-jd.mjs). Update career-ops to add postings without evaluating them." });
+    return Promise.resolve({ ok: false, error: "This checkout has no capture writer (capture-jd.mjs). Update Resume Ai to add postings without evaluating them." });
   }
 
   const captureUrl = pathToFileURL(rootScript("capture-jd")).href;

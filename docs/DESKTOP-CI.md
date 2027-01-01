@@ -1,0 +1,59 @@
+# Resume Ai desktop CI/CD
+
+The `Resume Ai Desktop` GitHub Actions workflow verifies changes on pull requests
+and pushes to `main`. It builds installers on native runners for macOS (Apple
+Silicon and Intel), Windows (x64), and Linux (x64 and ARM64). Manual runs are
+available from the Actions tab. Build files are available as workflow artifacts
+for 14 days.
+
+## Releases
+
+1. Update the root `package.json` version and run `npm install --package-lock-only`
+   to update `package-lock.json`. Commit both files with the release changes.
+2. Merge the changes into `main` and confirm the workflow succeeds.
+3. Create and push a matching tag, for example `v2.0.0` for version `2.0.0`.
+   The workflow builds every target and creates a GitHub Release with the files
+   and generated release notes after all builds succeed.
+
+```sh
+git switch main
+git pull --ff-only origin main
+git tag v2.0.0
+git push origin v2.0.0
+```
+
+Use the version in `package.json` in place of the example. A tag whose version
+does not match fails verification. A manual run or a push to `main` produces
+artifacts without publishing a release. Installers are unsigned unless separate
+platform signing arrangements are provided. Existing upstream workflows remain
+in the repository and may run independently.
+
+## Local builds
+
+Use Node.js 24 and npm. On the target operating system and architecture run
+
+```sh
+npm ci
+npm ci --prefix web
+npx playwright install chromium
+npm run desktop:dist
+```
+
+Installers are written to `release/`. To run individual stages, use
+`npm run desktop:build`, `npm run desktop:prepare`, and
+`npm run desktop:package`. Packaging uses the current platform by default.
+
+## Git version control
+
+Work on a branch, commit the intended project files, and push the branch to
+`origin`. Open a pull request on GitHub to merge into `main`.
+
+```sh
+git switch -c feature/my-change
+git add <files-to-commit>
+git commit -m "Describe the change"
+git push -u origin feature/my-change
+```
+
+The root and web lockfiles are tracked for repeatable installs. Keep personal
+CVs, application data, local environment files, and build outputs out of commits.

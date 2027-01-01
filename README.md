@@ -1,6 +1,10 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg"><img src="docs/wordmark-light.svg" alt="career-ops" width="250" height="56"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg"><img src="docs/wordmark-light.svg" alt="Resume Ai" width="250" height="56"></picture></p>
 
-<p align="center">The open-source AI job search agent.</p>
+<p align="center">Resume Ai — the local-first AI job search workspace.</p>
+
+Resume Ai is a desktop and web rebrand of [career-ops](https://github.com/career-ops-hq/career-ops).
+Upstream commands, links, and data paths retain their original names for compatibility.
+See [DESKTOP.md](DESKTOP.md) for desktop setup and migration, and [desktop CI/CD](docs/DESKTOP-CI.md) for cross-platform builds and releases.
 
 <p align="center">
   <a href="README.md">English</a> |

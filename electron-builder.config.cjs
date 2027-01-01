@@ -1,0 +1,56 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const projectRoot = __dirname;
+const executable = chromium.executablePath();
+const pathParts = path.resolve(executable).split(path.sep);
+const chromiumIndex = pathParts.findIndex((part) => /^chromium-\d+$/.test(part));
+if (chromiumIndex < 0) {
+  throw new Error("Could not identify the Playwright Chromium revision. Run npx playwright install chromium.");
+}
+const browserRoot = pathParts.slice(0, chromiumIndex).join(path.sep) || path.parse(executable).root;
+const chromiumDir = pathParts[chromiumIndex];
+const headlessDir = chromiumDir.replace(/^chromium-/, "chromium_headless_shell-");
+if (!fs.existsSync(path.join(browserRoot, chromiumDir)) || !fs.existsSync(path.join(browserRoot, headlessDir))) {
+  throw new Error("Playwright Chromium is not installed. Run npx playwright install chromium.");
+}
+
+module.exports = {
+  appId: "org.careerops.desktop",
+  npmRebuild: false,
+  electronDist: path.join(projectRoot, "node_modules", "electron", "dist"),
+  productName: "Resume Ai",
+  artifactName: "Resume-Ai-${version}-${os}-${arch}.${ext}",
+  directories: {
+    output: process.env.CAREER_OPS_DESKTOP_OUTPUT
+      ? path.resolve(process.env.CAREER_OPS_DESKTOP_OUTPUT)
+      : path.join(projectRoot, "release"),
+  },
+  files: ["electron/main.cjs", "electron/data-migration.cjs"],
+  extraResources: [
+    { from: ".desktop-runtime/engine", to: "engine" },
+    {
+      from: browserRoot,
+      to: "playwright-browsers",
+      filter: [chromiumDir + "/**", headlessDir + "/**"],
+    },
+  ],
+  mac: {
+    category: "public.app-category.productivity",
+    icon: "electron/assets/icon.icns",
+    target: ["dmg", "zip"],
+  },
+  win: {
+    icon: "electron/assets/icon.ico",
+    target: ["nsis", "zip"],
+  },
+  linux: {
+    icon: "docs/logo.png",
+    category: "Utility",
+    target: ["AppImage", "deb"],
+  },
+  dmg: {
+    title: "Resume Ai",
+  },
+};

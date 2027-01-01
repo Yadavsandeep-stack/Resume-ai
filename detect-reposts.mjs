@@ -755,7 +755,7 @@ function buildRepostCluster(clusterRows, windowDays, minSpan = MIN_REPOST_SPAN_D
 // --- Summary mode ---
 function printSummary(clusters, aggregatorCount = 0) {
   console.log(`\n${'='.repeat(78)}`);
-  console.log('  Repost Detector — career-ops');
+  console.log('  Repost Detector — Resume Ai');
   console.log(`  window: ${windowDays} days | min span: ${minSpanDays} day(s) | aggregators skipped: ${aggregatorCount} | clusters: ${clusters.length}`);
   console.log(`${'='.repeat(78)}\n`);
 
