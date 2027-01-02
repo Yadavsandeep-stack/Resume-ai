@@ -32,6 +32,39 @@ jobs:
       - run: npm run typecheck --prefix web
       - run: npm test --prefix web
 
+  features:
+    needs: verify
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            web/package-lock.json
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+      - run: npm ci --prefix web
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chrome
+      - run: npm run build --prefix web
+      - name: Exercise user-facing browser flows
+        run: >-
+          npm run test:browser --prefix web --
+          accessible-names analytics-views apply-field-accessibility assistant-confirmation-accessibility
+          assistant-conversation-focus assistant-focus assistant-markdown-lazy
+          assistant-request-feedback assistant-status-recovery back-link-scroll chrome-overlap
+          command-palette cv-editor-keep cv-preview-lines cv-studio-keep cv-studio-preview
+          cv-studio-reference cv-studio-restore-move cv-studio-undo cv-upload dialog-focus
+          employer-preset evaluation-options followups-loading inbox-keys inbox-sort-pref
+          inbox-undo loading-transition mobile-nav-drawer paste-job pipeline-commute
+          pipeline-inline-status pipeline-report-states pipeline-return pipeline-row-rerender
+          pipeline-views pipeline-window report-print role-change-radar skip-link tracker-keys
+          tracker-search worker-feedback worker-gates worker-navigation
+
   package:
     needs: verify
     strategy:
@@ -72,14 +105,24 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
       - run: npm ci --prefix web
+      - name: Install Chromium and Linux dependencies
+        if: matrix.platform == 'linux'
+        run: npx playwright install --with-deps chromium
       - name: Install Chromium for the target platform
+        if: matrix.platform != 'linux'
         run: npx playwright install chromium
       - name: Install Arch package compression tool
         if: matrix.platform == 'linux'
-        run: sudo apt-get update && sudo apt-get install -y zstd
+        run: sudo apt-get update && sudo apt-get install -y zstd libarchive-tools
       - run: npm run desktop:build
       - run: npm run desktop:prepare
       - run: npm run desktop:package -- ${{ matrix.args }}
+      - name: Test packaged desktop on Linux
+        if: matrix.platform == 'linux'
+        run: xvfb-run -a node --test tests/desktop-packaged.test.mjs
+      - name: Test packaged desktop on macOS and Windows
+        if: matrix.platform != 'linux'
+        run: node --test tests/desktop-packaged.test.mjs
       - name: Verify installer formats
         run: node electron/check-release-files.mjs ${{ matrix.platform }}
       - uses: actions/upload-artifact@v7
@@ -97,7 +140,7 @@ jobs:
 
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: package
+    needs: [package, features]
     runs-on: ubuntu-24.04
     permissions:
       contents: write

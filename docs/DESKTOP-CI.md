@@ -61,3 +61,21 @@ git push -u origin feature/my-change
 
 The root and web lockfiles are tracked for repeatable installs. Keep personal
 CVs, application data, local environment files, and build outputs out of commits.
+
+## Feature checks
+
+CI launches each packaged desktop app with a temporary data folder and checks
+navigation, CV saving, profile and portal settings, appearance, schedules,
+pipeline status, documents, templates, follow-ups and diagnostics. The browser
+flow job also exercises the existing UI suites against a production web build.
+The fixtures contain fictional data. Live AI providers and external job sites
+require their own credentials and are not exercised by these offline checks.
+
+Run the packaged checks after building the desktop app
+
+```sh
+npm run desktop:dist
+node --test tests/desktop-packaged.test.mjs
+```
+
+On Linux, run the test under `xvfb-run -a` when no display is available.

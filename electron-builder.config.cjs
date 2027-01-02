@@ -27,6 +27,13 @@ module.exports = {
       : path.join(projectRoot, "release"),
   },
   files: ["electron/main.cjs", "electron/data-migration.cjs"],
+  // electron-builder omits node_modules from the extraResources directory copy.
+  // Core scripts run outside app.asar and need their production dependencies.
+  afterPack: async ({ packager, appOutDir }) => {
+    const resources = packager.getResourcesDir(appOutDir);
+    fs.cpSync(path.join(projectRoot, ".desktop-runtime", "engine", "node_modules"),
+      path.join(resources, "engine", "node_modules"), { recursive: true, verbatimSymlinks: true });
+  },
   extraResources: [
     { from: ".desktop-runtime/engine", to: "engine" },
     {

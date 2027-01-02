@@ -199,12 +199,13 @@ if (!fs.existsSync(path.join(WEB, ".next", "BUILD_ID"))) {
   process.exit(1);
 }
 
-const filter = process.argv[2];
-const selected = Object.keys(SUITES).filter((name) => !filter || name.includes(filter));
-if (selected.length === 0) {
-  console.error(`❌ no browser suite name contains "${filter}"`);
+const filters = process.argv.slice(2);
+const missing = filters.filter(filter => !Object.keys(SUITES).some(name => name.includes(filter)));
+if (missing.length) {
+  console.error(`❌ no browser suite name contains: ${missing.join(", ")}`);
   process.exit(1);
 }
+const selected = Object.keys(SUITES).filter(name => !filters.length || filters.some(filter => name.includes(filter)));
 
 // One run of one suite on a fresh data root and server. Returns null when it
 // passed, else what went wrong and whether a second run could change that: a
