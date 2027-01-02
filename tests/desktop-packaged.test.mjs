@@ -68,6 +68,7 @@ test('packaged desktop launches and supports local feature flows', { timeout: 24
       assert.equal(response?.status(), 200, route);
       const main = page.locator('main');
       await main.waitFor({ state: 'visible' });
+      await page.waitForFunction(() => Boolean(document.querySelector('main')?.innerText.trim()), null, { timeout: 45_000 });
       const text = await main.innerText();
       assert.ok(text.trim().length > 0, `${route} has no content`);
       assert.doesNotMatch(text, /Application error: a (?:client|server)-side exception/i, route);
