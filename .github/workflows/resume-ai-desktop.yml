@@ -74,18 +74,23 @@ jobs:
       - run: npm ci --prefix web
       - name: Install Chromium for the target platform
         run: npx playwright install chromium
+      - name: Install Arch package compression tool
+        if: matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y zstd
       - run: npm run desktop:build
       - run: npm run desktop:prepare
       - run: npm run desktop:package -- ${{ matrix.args }}
+      - name: Verify installer formats
+        run: node electron/check-release-files.mjs ${{ matrix.platform }}
       - uses: actions/upload-artifact@v7
         with:
           name: resume-ai-${{ matrix.platform }}-${{ matrix.arch }}
           path: |
             release/*.dmg
-            release/*.zip
             release/*.exe
             release/*.AppImage
             release/*.deb
+            release/*.pkg.tar.zst
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
@@ -105,4 +110,4 @@ jobs:
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" release-assets/* --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" release-assets/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Resume Ai $GITHUB_REF_NAME" --generate-notes

@@ -38,16 +38,20 @@ module.exports = {
   mac: {
     category: "public.app-category.productivity",
     icon: "electron/assets/icon.icns",
-    target: ["dmg", "zip"],
+    target: ["dmg"],
   },
   win: {
     icon: "electron/assets/icon.ico",
-    target: ["nsis", "zip"],
+    target: ["nsis"],
   },
   linux: {
     icon: "docs/logo.png",
     category: "Utility",
-    target: ["AppImage", "deb"],
+    target: ["AppImage", "deb", "pacman"],
+  },
+  pacman: {
+    compression: "zstd",
+    artifactName: "Resume-Ai-${version}-arch-${arch}.pkg.tar.zst",
   },
   dmg: {
     title: "Resume Ai",

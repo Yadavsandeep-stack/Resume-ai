@@ -3,8 +3,12 @@
 The `Resume Ai Desktop` GitHub Actions workflow verifies changes on pull requests
 and pushes to `main`. It builds installers on native runners for macOS (Apple
 Silicon and Intel), Windows (x64), and Linux (x64 and ARM64). Manual runs are
-available from the Actions tab. Build files are available as workflow artifacts
-for 14 days.
+available from the Actions tab. GitHub Actions downloads are ZIP containers.
+For direct downloads, use the assets on the versioned GitHub Release.
+
+The release includes macOS `.dmg`, Windows `.exe`, and Linux `.AppImage`, `.deb`,
+and Arch Linux `.pkg.tar.zst` packages. Each file includes the version and
+architecture in its name. Linux packages are built for x64 and ARM64.
 
 ## Releases
 
