@@ -514,7 +514,7 @@ export function checkTrackerSync(opts = {}) {
 // --- Summary mode ---
 function printSummary(result) {
   console.log(`\n${'='.repeat(90)}`);
-  console.log('  Tracker Sync Check — career-ops');
+  console.log('  Tracker Sync Check — Resume Ai');
   console.log(`  applications.md <-> active-interviews.md | rows checked: ${result.summary.total}`);
   console.log(`${'='.repeat(90)}\n`);
 

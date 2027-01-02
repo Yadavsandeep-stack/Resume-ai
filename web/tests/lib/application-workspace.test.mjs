@@ -8,7 +8,7 @@ import { selectApplicationKit } from "../../src/lib/application-kit-selection.mj
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const workspaceSource = readFileSync(join(dir, "..", "..", "src", "components", "application-workspace.tsx"), "utf8");
-const routeSource = readFileSync(join(dir, "..", "..", "src", "app", "api", "application-kit", "route.ts"), "utf8");
+const routeSource = readFileSync(join(dir, "..", "..", "src", "app", "api", "application-kit", "handler.ts"), "utf8");
 
 test("workspace UI does not contain hardcoded degree text", () => {
   assert.doesNotMatch(workspaceSource, /MSc\s+CS\s*&\s*IT/i);

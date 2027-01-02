@@ -112,7 +112,7 @@ export async function POST(req: Request) {
   if (required && !fs.existsSync(/* turbopackIgnore: true */ requiredPath)) {
     return new Response(
       JSON.stringify({
-        error: `This needs a complete career-ops checkout (${required}). The career-ops code checkout is incomplete — point CAREER_OPS_CODE_ROOT at a full checkout.`,
+        error: `This needs a complete Resume Ai checkout (${required}). The Resume Ai code checkout is incomplete — point CAREER_OPS_CODE_ROOT at a full checkout.`,
       }),
       { status: 400, headers: { "Content-Type": "application/json" } },
     );
@@ -135,7 +135,7 @@ export async function POST(req: Request) {
         sections: evaluation.sections,
       });
     } catch (error) {
-      console.error("[career-ops] Failed to load focused evaluation instructions:", error);
+      console.error("[Resume Ai] Failed to load focused evaluation instructions:", error);
       return Response.json({ error: "Could not load the selected evaluation instructions. No AI run was started." }, { status: 422 });
     }
   }

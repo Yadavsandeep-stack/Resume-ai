@@ -1,8 +1,8 @@
 {
-  "name": "@career-ops/web",
+  "name": "@resume-ai/web",
   "version": "0.20.0",
   "private": true,
-  "description": "Official web experience for career-ops — local-first.",
+  "description": "Resume Ai local-first web workspace.",
   "scripts": {
     "dev": "node server.mjs dev",
     "build": "next build",

@@ -155,7 +155,7 @@ function msgText(m: Msg): string {
 export function AssistantConsole() {
   const t = useT();
   const greeting = t(
-    "Hi — I'm your career-ops assistant. I can walk you through onboarding, answer questions about your pipeline, or take you where you need to go. What would you like to do?",
+    "Hi — I'm your Resume Ai assistant. I can walk you through onboarding, answer questions about your pipeline, or take you where you need to go. What would you like to do?",
   );
   const [open, setOpen] = useState(false);
   const [cliId, setCliId] = useState<string | null>(null);
@@ -900,7 +900,7 @@ export function AssistantConsole() {
     const pending = pipeline.inbox.filter((j) => !j.done);
     if (!pipeline.applications.length && !pending.length) {
       return [
-        { label: t("Help me get set up"), send: "Help me get started with career-ops — what do you need from me?" },
+        { label: t("Help me get set up"), send: "Help me get started with Resume Ai — what do you need from me?" },
         { label: t("Improve my CV"), send: "Look at my CV and suggest the highest-impact improvements." },
       ];
     }

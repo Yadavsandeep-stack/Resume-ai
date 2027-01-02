@@ -769,7 +769,7 @@ export function findUnarchivedApplications(trackerPath, reportsDir, jdsDir, stat
 function printSummary(result) {
   const { reportsScanned, findings, warnings } = result;
   console.log(`\n${'='.repeat(78)}`);
-  console.log('  JD Archive Coverage — career-ops');
+  console.log('  JD Archive Coverage — Resume Ai');
   console.log(`  reports scanned: ${reportsScanned}`);
   console.log(`${'='.repeat(78)}\n`);
 

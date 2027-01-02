@@ -49,7 +49,7 @@ try {
       dataRootError: { code: err.code, source: err.source, root: err.root },
     }));
   } else {
-    console.log(`\ncareer-ops doctor\n================\n\n✗ ${err.message}\n`);
+    console.log(`\nResume Ai doctor\n================\n\n✗ ${err.message}\n`);
   }
   process.exit(1);
 }
@@ -89,7 +89,7 @@ try {
   const name = /Cannot find package '((?:@[^/'\\:]+\/)?[^/'\\:]+)'/.exec(err?.message)?.[1];
   if (name && !missing.includes(name)) missing.unshift(name);
   if (err?.code !== 'ERR_MODULE_NOT_FOUND' || missing.length === 0) throw err;
-  console.error(`career-ops dependencies are not installed in ${__dirname} (missing: ${missing.join(', ')}), so doctor cannot run its checks.\nFix: run \`npm install\` in ${__dirname}, then run doctor again.`);
+  console.error(`Resume Ai dependencies are not installed in ${__dirname} (missing: ${missing.join(', ')}), so doctor cannot run its checks.\nFix: run \`npm install\` in ${__dirname}, then run doctor again.`);
   process.exit(1);
 }
 
@@ -1722,7 +1722,7 @@ function checkProfileShape(root) {
 }
 
 async function main() {
-  console.log('\ncareer-ops doctor');
+  console.log('\nResume Ai doctor');
   console.log('================\n');
 
   const browserProcessEnv = snapshotBrowserProcessEnv();

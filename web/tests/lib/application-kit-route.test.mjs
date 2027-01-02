@@ -9,7 +9,7 @@ import * as yaml from "js-yaml";
 
 import "../helpers/web-ts-alias-loader.mjs";
 
-const routeSource = readFileSync(new URL("../../src/app/api/application-kit/route.ts", import.meta.url), "utf8");
+const routeSource = readFileSync(new URL("../../src/app/api/application-kit/handler.ts", import.meta.url), "utf8");
 const previousRoot = process.env.CAREER_OPS_ROOT;
 const previousCodeRoot = process.env.CAREER_OPS_CODE_ROOT;
 const previousTracker = process.env.CAREER_OPS_TRACKER;
@@ -45,7 +45,7 @@ const {
   hasKitMarker,
   loadProfileData,
   withKitLock,
-} = await import("../../src/app/api/application-kit/route.ts");
+} = await import("../../src/app/api/application-kit/handler.ts");
 
 async function patch(body) {
   return PATCH(new Request("http://localhost/api/application-kit", {

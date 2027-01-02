@@ -1,14 +1,18 @@
 {
-  "name": "career-ops",
+  "name": "resume-ai",
   "version": "2.0.0",
   "description": "Open-source AI job search that runs locally in your AI coding CLI: scan job portals, evaluate listings into a structured A-H report with a 1-5 score, tailor your CV, track applications",
   "private": true,
+  "main": "electron/main.cjs",
   "engines": {
     "node": "^22.13.0 || >=23.4.0"
   },
   "scripts": {
     "doctor": "node doctor.mjs",
     "ui": "node scripts/ui-server.mjs",
+    "desktop:dev": "electron electron/main.cjs --dev",
+    "desktop:build": "node electron/build-web.mjs",
+    "desktop:dist": "npm run desktop:build && npm run desktop:prepare && npm run desktop:package",
     "or": "node openrouter-runner.mjs",
     "or:scan": "node openrouter-runner.mjs scan",
     "or:pipeline": "node openrouter-runner.mjs pipeline",
@@ -95,8 +99,10 @@
     "application:init": "node application-artifacts.mjs --init",
     "build:dashboard": "node build-dashboard.mjs",
     "serve:dashboard": "cd dashboard && go run .",
-    "postinstall": "node -e \"process.exit(['','0','false'].includes((process.env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD||'').toLowerCase())?1:0)\" || npx playwright install chromium || npx playwright install chromium || node -e \"console.warn('\\ncareer-ops: could not install Playwright Chromium. Everything else is installed; PDF generation and browser checks need it. Run: npx playwright install chromium')\"",
-    "manifesto": "node manifesto.mjs"
+    "postinstall": "node -e \"process.exit(['','0','false'].includes((process.env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD||'').toLowerCase())?1:0)\" || npx playwright install chromium || npx playwright install chromium || node -e \"console.warn('\\nResume Ai: could not install Playwright Chromium. Everything else is installed; PDF generation and browser checks need it. Run: npx playwright install chromium')\"",
+    "manifesto": "node manifesto.mjs",
+    "desktop:prepare": "node electron/prepare-runtime.mjs",
+    "desktop:package": "electron-builder --config electron-builder.config.cjs --publish never"
   },
   "keywords": [
     "ai",
@@ -104,7 +110,7 @@
     "claude-code",
     "opencode",
     "career",
-    "career-ops",
+    "resume-ai",
     "careerops",
     "automation",
     "codex",
@@ -116,10 +122,10 @@
     "ai-agent-skill"
   ],
   "author": "Santiago Fernández de Valderrama <hi@santifer.io> (https://santifer.io)",
-  "homepage": "https://career-ops.org",
+  "homepage": "https://github.com/Yadavsandeep-stack/Resume-ai#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/career-ops-hq/career-ops"
+    "url": "https://github.com/Yadavsandeep-stack/Resume-ai.git"
   },
   "license": "MIT",
   "dependencies": {
@@ -129,5 +135,9 @@
     "pdfjs-dist": "6.5.438",
     "playwright": "1.65.2",
     "undici": "^8.13.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
   }
 }

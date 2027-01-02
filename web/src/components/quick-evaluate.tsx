@@ -90,7 +90,7 @@ export function QuickEvaluate() {
       if (data.duplicate) say(t("Already in your pipeline — nothing changed."), true);
       else say(data.hasText ? t("Added to pipeline — not evaluated, job description saved.") : t("Added to pipeline — not evaluated."), true);
     } catch {
-      say(t("Could not reach career-ops to add it to the pipeline."), false, "error");
+      say(t("Could not reach Resume Ai to add it to the pipeline."), false, "error");
     } finally {
       setCapturing(false);
     }

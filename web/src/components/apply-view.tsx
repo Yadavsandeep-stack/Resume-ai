@@ -269,7 +269,7 @@ export function ApplyView() {
               <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-emerald-500" />
               <div>
                 <span className="font-medium text-emerald-800 dark:text-emerald-400">{t("The real form is now in front, pre-filled.")}</span>{" "}
-                <span className="text-muted">{t("Review it and click Submit yourself — career-ops never submits for you.")}</span>
+                <span className="text-muted">{t("Review it and click Submit yourself — Resume Ai never submits for you.")}</span>
               </div>
             </div>
           )}

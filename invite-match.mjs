@@ -1479,7 +1479,7 @@ function printClarificationDraft(draft) {
 
 function printSummary(result) {
   console.log(`\n${'='.repeat(70)}`);
-  console.log('  Interview Invite / Rejection Matcher — career-ops');
+  console.log('  Interview Invite / Rejection Matcher — Resume Ai');
   console.log(`${'='.repeat(70)}\n`);
 
   console.log(`  Classification:     ${result.classification}`);

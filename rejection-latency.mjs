@@ -470,7 +470,7 @@ function readNormalized(path) {
 // --- Summary mode ---
 function printSummary(result, meta) {
   console.log(`\n${'='.repeat(78)}`);
-  console.log('  Rejection Latency — career-ops');
+  console.log('  Rejection Latency — Resume Ai');
   console.log(`  as of: ${meta.today} | courtesy: ${meta.courtesyDays}d`);
   console.log(`${'='.repeat(78)}\n`);
 
